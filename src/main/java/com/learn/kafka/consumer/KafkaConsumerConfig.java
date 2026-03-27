@@ -24,7 +24,8 @@ public class KafkaConsumerConfig {
     @Bean
     public ConsumerFactory<String, String> consumerFactory() {
         Map<String, Object> configProps = new HashMap<>();
-        configProps.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG,"PutBrokersAdress");
+        //configProps.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG,"PutBrokersAdress");
+        configProps.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG,"172.21.179.146:9092");
         configProps.put(ConsumerConfig.GROUP_ID_CONFIG, "GroupIdHere");
         configProps.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
         configProps.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
