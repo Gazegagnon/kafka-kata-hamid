@@ -1,22 +1,23 @@
 package com.learn.kafka;
 
 import com.learn.kafka.producer.MessageProducer;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
+@RequiredArgsConstructor
 public class ProducerController {
 
-    @Autowired
-    private MessageProducer messageProducer;
+    private final MessageProducer messageProducer;
+
+    @Value("${exchange.topic.name}")
+    private String topicName;
 
     @PostMapping("/producer")
     public ResponseEntity<String> sendMessage(@RequestParam("content") String content) {
-        messageProducer.sendMessage("mon-tunnel-topic", content);
+        messageProducer.sendMessage(topicName, content);
         return ResponseEntity.ok(content);
     }
-
 }
