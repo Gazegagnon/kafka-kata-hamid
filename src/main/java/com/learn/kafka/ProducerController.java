@@ -13,7 +13,7 @@ public class ProducerController {
     @Autowired
     private MessageProducer messageProducer;
 
-    @PostMapping("/produce")
+    @PostMapping("/producer")
     public ResponseEntity<String> sendMessage(@RequestParam("content") String content) {
         messageProducer.sendMessage("mon-tunnel-topic", content);
         return ResponseEntity.ok(content);
